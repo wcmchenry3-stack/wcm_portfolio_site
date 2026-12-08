@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
@@ -101,5 +101,19 @@ describe('HeroSection', () => {
     const link = screen.getByRole('link', { name: /on linkedin/i });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  describe('resume feature flag', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it('hides the resume link when VITE_ENABLE_RESUME=false', () => {
+      vi.stubEnv('VITE_ENABLE_RESUME', 'false');
+      renderHero();
+      expect(
+        screen.queryByRole('link', { name: /view resume/i })
+      ).not.toBeInTheDocument();
+    });
   });
 });

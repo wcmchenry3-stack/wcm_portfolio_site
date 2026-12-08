@@ -31,6 +31,17 @@ npm run preview   # preview prod build at localhost:4173
 npm test          # run unit tests
 ```
 
+## Feature flags
+
+Build-time switches in `src/config/features.js`. Set them under **Environment** for the service in the Render dashboard, then save and redeploy. They are Vite `VITE_*` variables, built into the bundle, so a change only takes effect after a new build.
+
+| Variable                   | Default | Effect                                                                                                                                                                                                       |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `VITE_ENABLE_RESUME`       | on      | `false` hides the resume: `/resume` shows Not Found, the nav and home-page links disappear, the page's code is left out of the build, and `/resume` is stripped from the built `sitemap.xml` and `llms.txt`. |
+| `VITE_ENABLE_TRANSLATIONS` | off     | `true` turns on the non-English locales and the language switcher (see `.claude/i18n.md`).                                                                                                                   |
+
+To try a flag locally: `VITE_ENABLE_RESUME=false npm run build && npm run preview`.
+
 ## Internationalization (i18n)
 
 Supported locales: **en** (default), **fr-CA**, **es**, **hi**, **ar** (RTL).

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { experience } from '../../data/experience.js';
 import { Button } from '../ui/Button.jsx';
 import { Container } from '../ui/Container.jsx';
+import { resumeEnabled } from '../../config/features.js';
 
 /**
  * Earliest start year and latest end year across a job's roles, e.g.
@@ -45,9 +46,11 @@ export function CareerSnapshotSection() {
               {t('career.heading')}
             </h2>
           </div>
-          <Button to="/resume" variant="outline" className="self-start">
-            {t('career.cta')}
-          </Button>
+          {resumeEnabled() && (
+            <Button to="/resume" variant="outline" className="self-start">
+              {t('career.cta')}
+            </Button>
+          )}
         </div>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 border-t-2 border-brand-rule">
           {experience.map((job) => (

@@ -21,6 +21,7 @@ See [~/.claude/standards/testing.md](~/.claude/standards/testing.md) for univers
 - Clicking a mobile nav link closes the menu (`aria-expanded` returns to `false`)
 
 - Translations flag: with `VITE_ENABLE_TRANSLATIONS` unset the language switcher is hidden; with it `'true'` (via `vi.stubEnv`) the switcher renders
+- Resume flag: with `VITE_ENABLE_RESUME` unset the Resume link renders; with it `'false'` (via `vi.stubEnv`) it is gone from both menus. The same flag hides the resume buttons in `HeroSection` and `CareerSnapshotSection`, and `AppRoutes` (`src/App.test.jsx`) renders NotFound at `/resume`
 
 ### Footer
 
