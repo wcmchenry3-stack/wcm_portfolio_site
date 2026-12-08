@@ -4,6 +4,7 @@ import { proofPoints } from '../../data/impact.js';
 import { experience } from '../../data/experience.js';
 import { Button } from '../ui/Button.jsx';
 import { Container } from '../ui/Container.jsx';
+import { resumeEnabled } from '../../config/features.js';
 
 /**
  * Evidence-first hero: positioning line, headline, and the four proof
@@ -83,9 +84,11 @@ export function HeroSection() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="flex flex-col sm:flex-row gap-3">
             <Button href="#how-i-lead">{t('hero.seeHowILead')}</Button>
-            <Button to="/resume" variant="outline">
-              {t('hero.viewResume')}
-            </Button>
+            {resumeEnabled() && (
+              <Button to="/resume" variant="outline">
+                {t('hero.viewResume')}
+              </Button>
+            )}
             <Button
               href={LINKEDIN_URL}
               variant="ghost"

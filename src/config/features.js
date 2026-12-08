@@ -15,3 +15,13 @@
 export function translationsEnabled() {
   return import.meta.env.VITE_ENABLE_TRANSLATIONS === 'true';
 }
+
+/**
+ * The `/resume` page. On unless `VITE_ENABLE_RESUME=false`: with it off
+ * the route falls through to NotFound, every link to it is hidden, the
+ * page's code is dropped from the build, and the build strips it from
+ * `sitemap.xml` and `llms.txt` (see `scripts/resume-flag.js`) (#263).
+ */
+export function resumeEnabled() {
+  return import.meta.env.VITE_ENABLE_RESUME !== 'false';
+}

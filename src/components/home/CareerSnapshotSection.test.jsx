@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
@@ -56,5 +56,19 @@ describe('CareerSnapshotSection', () => {
       'href',
       '/resume'
     );
+  });
+
+  describe('resume feature flag', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it('hides the resume link when VITE_ENABLE_RESUME=false', () => {
+      vi.stubEnv('VITE_ENABLE_RESUME', 'false');
+      renderCareer();
+      expect(
+        screen.queryByRole('link', { name: /full resume/i })
+      ).not.toBeInTheDocument();
+    });
   });
 });

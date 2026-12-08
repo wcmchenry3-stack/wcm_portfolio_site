@@ -137,4 +137,35 @@ describe('Navbar', () => {
       ).toBeInTheDocument();
     });
   });
+
+  describe('resume feature flag', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it('links to the resume by default', () => {
+      renderNavbar();
+      expect(screen.getByRole('link', { name: /^resume$/i })).toHaveAttribute(
+        'href',
+        '/resume'
+      );
+    });
+
+    it('hides the resume link in both menus when VITE_ENABLE_RESUME=false', () => {
+      vi.stubEnv('VITE_ENABLE_RESUME', 'false');
+      renderNavbar();
+      fireEvent.click(
+        screen.getByRole('button', { name: /open navigation menu/i })
+      );
+      expect(
+        screen.queryByRole('link', { name: /^resume$/i })
+      ).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole('navigation', { name: /mobile/i })).getByRole(
+          'link',
+          { name: /^work$/i }
+        )
+      ).toBeInTheDocument();
+    });
+  });
 });
