@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { experience } from '../../data/experience.js';
 import { Button } from '../ui/Button.jsx';
 import { Container } from '../ui/Container.jsx';
+import { resumeEnabled } from '../../config/features.js';
 
 /**
  * Earliest start year and latest end year across a job's roles, e.g.
@@ -18,7 +19,11 @@ function yearRange(job, present) {
   return `${start} – ${end}`;
 }
 
-/** One line per employer, newest first, linking to the full resume. */
+/**
+ * One line per employer, newest first, linking to the full resume. A
+ * management role adds a scope line (`career.scope.<i18nKey>`) so the
+ * team size isn't hidden behind the title; roles without one skip it.
+ */
 export function CareerSnapshotSection() {
   const { t } = useTranslation('home');
   const present = t('dates.present', { ns: 'common' });
@@ -41,9 +46,11 @@ export function CareerSnapshotSection() {
               {t('career.heading')}
             </h2>
           </div>
-          <Button to="/resume" variant="outline" className="self-start">
-            {t('career.cta')}
-          </Button>
+          {resumeEnabled() && (
+            <Button to="/resume" variant="outline" className="self-start">
+              {t('career.cta')}
+            </Button>
+          )}
         </div>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 border-t-2 border-brand-rule">
           {experience.map((job) => (
@@ -54,6 +61,11 @@ export function CareerSnapshotSection() {
               <span className="text-lg font-semibold text-brand-light">
                 {job.company}
               </span>
+              {t(`career.scope.${job.i18nKey}`, { defaultValue: '' }) && (
+                <span className="text-sm font-semibold leading-snug text-brand-accent">
+                  {t(`career.scope.${job.i18nKey}`)}
+                </span>
+              )}
               <span className="text-sm leading-relaxed text-brand-subtle">
                 {t(`career.${job.i18nKey}`)}
               </span>

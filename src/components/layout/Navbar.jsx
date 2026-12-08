@@ -2,17 +2,19 @@ import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher.jsx';
+import { resumeEnabled, translationsEnabled } from '../../config/features.js';
 import { NAV_LINK_BASE } from './navLinkClass.js';
 import { Container } from '../ui/Container.jsx';
 
 /**
  * Routes rendered in both the desktop and mobile nav lists. `labelKey`
- * resolves against the `common` namespace via useTranslation.
+ * resolves against the `common` namespace via useTranslation; an item
+ * with a `flag` is shown only while that feature flag is on.
  */
 const NAV_ITEMS = [
   { to: '/', end: true, labelKey: 'navbar.home' },
   { to: '/work', end: false, labelKey: 'navbar.work' },
-  { to: '/resume', end: false, labelKey: 'navbar.resume' },
+  { to: '/resume', end: false, labelKey: 'navbar.resume', flag: resumeEnabled },
   { to: '/contact', end: false, labelKey: 'navbar.contact' },
 ];
 
@@ -33,7 +35,7 @@ const NAV_ITEMS = [
 function NavLinks({ navLinkClass, onNavigate, t }) {
   return (
     <>
-      {NAV_ITEMS.map((item) => (
+      {NAV_ITEMS.filter((item) => !item.flag || item.flag()).map((item) => (
         <li key={item.to}>
           <NavLink
             to={item.to}
@@ -96,9 +98,11 @@ export function Navbar() {
               role="list"
             >
               <NavLinks navLinkClass={navLinkClass} t={t} />
-              <li>
-                <LanguageSwitcher />
-              </li>
+              {translationsEnabled() && (
+                <li>
+                  <LanguageSwitcher />
+                </li>
+              )}
             </ul>
 
             {/* Mobile hamburger */}
@@ -152,9 +156,11 @@ export function Navbar() {
                 onNavigate={() => setIsOpen(false)}
                 t={t}
               />
-              <li className="pt-1">
-                <LanguageSwitcher />
-              </li>
+              {translationsEnabled() && (
+                <li className="pt-1">
+                  <LanguageSwitcher />
+                </li>
+              )}
             </ul>
           </nav>
         )}
